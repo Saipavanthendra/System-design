@@ -29,18 +29,28 @@ only a fraction of the existing keys.
 
 ## Hash Ring Architecture
 
-```mermaid
-graph LR
-    S1[Server 1] --> K1[Key A]
-    K1 --> S2[Server 2]
-    S2 --> K2[Key B]
-    K2 --> S3[Server 3]
-    S3 --> K3[Key C]
-    K3 --> S1
+```text
+                   Server 1
+                      ●
+               ╭──────┴──────╮
+       Key C  ○               ○  Key A
+              │               │
+              │   Hash Ring   │
+              │  Clockwise ↻  │
+    Server 3  ●               ●  Server 2
+               ╰──────┬──────╯
+                      ○
+                    Key B
 ```
 
-In this example, Key A belongs to Server 2,
-Key B belongs to Server 3, and Key C belongs to Server 1.
+### Key Mapping
+
+- Key A → Server 2
+- Key B → Server 3
+- Key C → Server 1
+
+Each key is assigned to the first server encountered
+in the clockwise direction.
 
 ## Adding and Removing Servers
 
